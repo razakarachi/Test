@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قرآنی احکامات - 4 Page Premium A4 (200 Items)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Print Styles */
+        @media print {
+            @page {
+                margin: 0;
+                size: A4 portrait;
+            }
+            body {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                background: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .a4-page {
+                box-shadow: none !important;
+                margin: 0 !important;
+                page-break-after: always;
+            }
+            .print-btn { display: none !important; }
+        }
+
+        body {
+            background-color: #2c3e50;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .a4-page {
+            width: 210mm;
+            height: 297mm;
+            background-color: #fcfbf7;
+            background-image: url('data:image/svg+xml;utf8,<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M40 0L80 40L40 80L0 40Z" fill="none" stroke="rgba(212, 175, 55, 0.08)" stroke-width="1.5"/></svg>');
+            padding: 15mm; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            box-sizing: border-box;
+            color: #1a202c;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid #0f172a;
+            outline: 2px solid #d4af37;
+            outline-offset: -8px;
+        }
+
+        /* Gold Corner Accents */
+        .corner {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border: 4px solid #d4af37;
+            z-index: 10;
+        }
+        .corner-tl { top: 15px; left: 15px; border-right: none; border-bottom: none; border-radius: 12px 0 0 0; }
+        .corner-tr { top: 15px; right: 15px; border-left: none; border-bottom: none; border-radius: 0 12px 0 0; }
+        .corner-bl { bottom: 15px; left: 15px; border-right: none; border-top: none; border-radius: 0 0 0 12px; }
+        .corner-br { bottom: 15px; right: 15px; border-left: none; border-top: none; border-radius: 0 0 12px 0; }
+
+        .header-container {
+            text-align: center;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #0f172a;
+            font-size: 1.7rem;
+            margin: 0 0 8px 0;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #fff;
+            margin: 0 auto;
+            padding: 5px 35px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 2px solid #d4af37;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+
+        .commands-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        }
+
+        .prohibitions-header {
+            background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 100%);
+        }
+
+        /* 2-Column Layout for 50 items per page */
+        .inner-columns {
+            column-count: 2;
+            column-gap: 25px;
+            column-rule: 1px dashed rgba(212, 175, 55, 0.4);
+            height: calc(100% - 95px); /* Maximizing vertical space */
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .list li {
+            font-size: 12px; /* Perfect size for 25 items per column */
+            line-height: 1.6;
+            margin-bottom: 5px;
+            border-bottom: 1px dashed rgba(0,0,0,0.08);
+            padding-bottom: 3px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+            display: flex;
+            align-items: flex-start;
+            color: #1a202c;
+        }
+
+        .number {
+            color: #d4af37;
+            font-weight: bold;
+            margin-left: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            min-width: 24px;
+            padding-top: 1px;
+        }
+
+        .item-text {
+            flex: 1;
+        }
+
+        .ref {
+            font-weight: bold;
+            font-size: 8px;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+            margin-right: 5px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            white-space: nowrap;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            margin-top: 3px;
+        }
+
+        .ref-green {
+            background: linear-gradient(to right, #059669, #10b981);
+        }
+
+        .ref-red {
+            background: linear-gradient(to right, #b91c1c, #ef4444);
+        }
+
+        .list li:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 4px;
+        }
+
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #d4af37, #f3e5ab);
+            color: #0f172a;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid #0f172a;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.2s;
+        }
+        .print-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn" onclick="window.print()">🖨️ پرنٹ کریں (4 Pages)</button>
+    
+    <div id="pages-container" style="display: flex; flex-direction: column; gap: 40px; width: 100%; align-items: center;">
+        <!-- Generated by JS -->
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('pages-container');
+            
+            const createPage = (title, subtitle, subtitleClass, items, startIndex, refClass) => {
+                let listHtml = '';
+                items.forEach((item, idx) => {
+                    const itemNumber = startIndex + idx + 1;
+                    listHtml += `<li>
+                        <span class="number">${itemNumber}.</span>
+                        <span class="item-text">${item.text}</span>
+                        <span class="ref ${refClass}">[ ${item.ref} ]</span>
+                    </li>`;
+                });
+
+                return `
+                <div class="a4-page">
+                    <div class="corner corner-tl"></div>
+                    <div class="corner corner-tr"></div>
+                    <div class="corner corner-bl"></div>
+                    <div class="corner corner-br"></div>
+
+                    <div class="header-container">
+                        <h1>${title}</h1>
+                        <div class="page-subtitle ${subtitleClass}">${subtitle}</div>
+                    </div>
+                    
+                    <div class="inner-columns">
+                        <ul class="list">
+                            ${listHtml}
+                        </ul>
+                    </div>
+                </div>`;
+            };
+            
+            // 50 items per page!
+            const cmds1 = commands.slice(0, 50);
+            const cmds2 = commands.slice(50, 100);
+            const proh1 = prohibitions.slice(0, 50);
+            const proh2 = prohibitions.slice(50, 100);
+
+            let html = '';
+            html += createPage('قرآن مجید کے 100 احکامات (حصہ اول)', 'کرنے کے کام (1-50)', 'commands-header', cmds1, 0, 'ref-green');
+            html += createPage('قرآن مجید کے 100 احکامات (حصہ دوم)', 'کرنے کے کام (51-100)', 'commands-header', cmds2, 50, 'ref-green');
+            html += createPage('قرآن مجید کی 100 ممنوعات (حصہ اول)', 'نہ کرنے کے کام (1-50)', 'prohibitions-header', proh1, 0, 'ref-red');
+            html += createPage('قرآن مجید کی 100 ممنوعات (حصہ دوم)', 'نہ کرنے کے کام (51-100)', 'prohibitions-header', proh2, 50, 'ref-red');
+
+            container.innerHTML = html;
+        });
+    </script>
+</body>
+</html>

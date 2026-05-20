@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قرآنی الفاظ کی مکمل لغت | Complete Quranic Vocabulary</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+    
+    <header class="header">
+        <div class="header-content">
+            <h1>مکمل قرآنی الفاظ کی <span class="highlight">لغت</span></h1>
+            <p>پورے قرآن مجید کے تمام الفاظ کی فریکوئنسی (تعداد) اور اردو ترجمہ کے ساتھ ترتیب وار فہرست</p>
+            <div class="controls-row">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="قرآنی لفظ یا اردو ترجمہ تلاش کریں...">
+                </div>
+                <div class="sort-container">
+                    <button class="sort-btn active" id="sortFreqBtn" title="بار بار آنے والے الفاظ پہلے دکھائیں">
+                        <i class="fas fa-sort-amount-down-alt"></i> زیادہ تعداد والے
+                    </button>
+                    <button class="sort-btn" id="sortAlphaBtn" title="حروفِ تہجی کی ترتیب سے دکھائیں">
+                        <i class="fas fa-sort-alpha-down"></i> حروفِ تہجی
+                    </button>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-box">
+                    <span id="totalWords" class="stat-value">0</span>
+                    <span class="stat-label">کل منفرد الفاظ</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="alphabet-wrapper">
+        <div class="alphabet-container" id="alphabetIndex">
+            <!-- Alphabet letters will be dynamically injected here -->
+        </div>
+    </div>
+
+    <main class="main-container">
+        <div class="pagination-container" id="paginationTop">
+            <!-- Top pagination controls will be dynamically injected here -->
+        </div>
+        
+        <div id="wordsGrid" class="words-grid">
+            <!-- Cards will be dynamically injected here by JS -->
+        </div>
+        
+        <div class="pagination-container" id="paginationBottom">
+            <!-- Bottom pagination controls will be dynamically injected here -->
+        </div>
+
+        <div id="noResults" class="no-results hidden">
+            <i class="fas fa-search-minus"></i>
+            <p>کوئی نتیجہ نہیں ملا۔</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>Built with ❤️ for understanding the Holy Quran.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
